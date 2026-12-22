@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Railroam – Stay online on the train</title>
+<meta name="description" content="A free, open source menu bar app for the Mac. It switches between the train Wi-Fi and your iPhone's hotspot, and warns you before the connection drops.">
+<meta name="theme-color" content="#143d85">
+<meta property="og:title" content="Railroam – Stay online on the train">
+<meta property="og:description" content="Switches your Mac between the train Wi-Fi and your iPhone's hotspot, and warns you before the connection drops.">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="scene">
+  <nav class="bar wrap" aria-label="Main">
+    <a class="name" href="/"><img src="images/icon.png" width="36" height="36" alt="">Railroam</a>
+    <a href="https://github.com/unorderly/railroam">GitHub</a>
+  </nav>
+
+  <div class="wrap intro">
+    <h1>Stay online on&nbsp;the&nbsp;train</h1>
+    <p>Railroam switches your Mac between the train Wi-Fi and your iPhone's hotspot, and warns you before the connection drops.</p>
+    <div class="actions">
+      <a class="button" href="/download">Download for Mac</a>
+      <span>Free and open source. For macOS 26 or later.</span>
+    </div>
+  </div>
+
+  <div class="landscape" aria-hidden="true">
+    <div class="hills"></div>
+    <div class="masts"></div>
+    <svg class="mountain" viewBox="0 0 220 96" preserveAspectRatio="none"><path d="M0 96C18 40 52 0 110 0s92 40 110 96z"/></svg>
+    <div class="ground"></div>
+    <div class="track"><i class="passed"></i><i class="good"></i><i class="gone"></i><i class="good"></i><i class="weak"></i><i class="good"></i></div>
+    <b class="mark gap">Tunnel</b>
+    <b class="mark stop">Göttingen</b>
+    <svg class="train" viewBox="0 0 330 66">
+      <path fill="#fff" d="M0 0h246c40 2 74 24 82 46 4 10-2 16-14 16H0z"/>
+      <path fill="#ed4045" d="M0 44h326c2 3 2 5 1 7H0z"/>
+      <path fill="#0d265c" d="M242 13l34-3c14 5 24 14 29 23h-63zM8 13h36v19H8zM60 13h36v19H60zM112 13h36v19h-36zM164 13h36v19h-36z"/>
+      <g fill="#0d265c"><circle cx="24" cy="59" r="7"/><circle cx="54" cy="59" r="7"/><circle cx="216" cy="59" r="7"/><circle cx="246" cy="59" r="7"/></g>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <figure class="wrap picture">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="images/screenshot-dark.webp">
+      <img src="images/screenshot-light.webp" width="1810" height="1267" alt="The panel in the menu bar says the connection drops in about 2 minutes, for 3 minutes. Behind it, a map shows where the connection is good, weak or gone between Hannover and Kassel.">
+    </picture>
+    <figcaption>An example journey from Hannover to Würzburg</figcaption>
+  </figure>
+
+  <section class="wrap" aria-labelledby="does">
+    <h2 id="does">What it does along the way</h2>
+    <ol class="route">
+      <li class="good">
+        <h3>Logs in for you</h3>
+        <p>On ICE and regional trains in Germany, Railroam accepts the terms on the Wi-Fi's login page, so you don't have to look for it.</p>
+      </li>
+      <li class="good">
+        <h3>Uses the better connection</h3>
+        <p>It tests the train Wi-Fi and your iPhone all the time and moves your Mac to the one that works. If your mobile data is limited, the iPhone only steps in while the Wi-Fi isn't good.</p>
+      </li>
+      <li class="gone">
+        <h3>Warns you before it drops</h3>
+        <p>Once it has recorded a route, it knows where the gaps are. You hear about the next one early enough to send that email, and when you'll be back online.</p>
+      </li>
+      <li class="weak">
+        <h3>Learns with every journey</h3>
+        <p>Speed, delay and gaps go on a map, for each connection. Recent journeys count more than old ones.</p>
+      </li>
+      <li class="end">
+        <h3>Stops when you get off</h3>
+        <p>At home, your phone's data and battery are left alone. When you quit Railroam, your network settings are back to what they were.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="phone">
+    <div class="wrap">
+      <div>
+        <h2>Your iPhone knows where the train is</h2>
+        <p>ICE trains tell your Mac their position. On all others, the small iPhone app does. It only answers devices on your own hotspot, and only uses GPS while your Mac asks.</p>
+        <p><strong>A public TestFlight is on its way.</strong> The Mac app works without it.</p>
+      </div>
+      <div class="device"><img src="images/iphone.webp" width="689" height="1500" loading="lazy" alt="The iPhone app says: Your Mac is on board. It shows 212 km/h, an accuracy of 9 metres and a 5G network."></div>
+    </div>
+  </section>
+
+  <section class="wrap facts">
+    <div>
+      <h2>Your journeys stay on your Mac</h2>
+      <p>There's no account, no tracking, and no server of ours. Railroam contacts a few public servers to test your connections, and nobody gets your recordings.</p>
+      <p><a href="/privacy">What is sent where</a></p>
+    </div>
+    <div>
+      <h2>Which train are you on?</h2>
+      <p>Railroam was built on German trains. On others it should work too, but that isn't tested yet. If you travel with SBB, ÖBB, SNCF or anyone else, you can help add their Wi-Fi.</p>
+      <p><a href="https://github.com/unorderly/railroam/blob/main/CONTRIBUTING.md">Contribute on GitHub</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Railroam is an independent project. It is not affiliated with, endorsed by or supported by Deutsche Bahn or any other train company.</p>
+    <p>Rail lines © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+    <p><a href="/privacy">Privacy</a> <a href="https://github.com/unorderly/railroam">GitHub</a> <a href="https://structured.app/imprint">Impressum</a></p>
+  </div>
+</footer>
+</body>
+</html>

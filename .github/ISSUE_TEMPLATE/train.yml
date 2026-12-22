@@ -1,0 +1,25 @@
+name: Support another train
+description: Tell us about a train Wi-Fi that Railroam doesn't know yet
+body:
+  - type: input
+    id: company
+    attributes:
+      label: Train company and kind of train
+    validations:
+      required: true
+  - type: input
+    id: wifi
+    attributes:
+      label: Name of the Wi-Fi
+    validations:
+      required: true
+  - type: input
+    id: portal
+    attributes:
+      label: Address of the login page or portal
+      description: Only the address of the website, without ticket numbers or session IDs.
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: Does the portal show the speed, the position or the next stops?

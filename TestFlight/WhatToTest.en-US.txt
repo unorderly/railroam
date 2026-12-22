@@ -1,0 +1,7 @@
+Railroam on your iPhone tells Railroam on your Mac where the train is, while your Mac uses your hotspot. Get the Mac app first.
+
+1. Open Railroam once and allow location access.
+2. Turn on Personal Hotspot and connect your Mac, best with a cable.
+3. Check on the Mac under Setup that your iPhone is connected.
+
+Please report what doesn't work, and on which train.

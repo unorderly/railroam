@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy – Railroam</title>
+<meta name="description" content="What Railroam stores, and what it sends where.">
+<meta name="theme-color" content="#143d85">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="plain">
+  <nav class="bar wrap" aria-label="Main">
+    <a class="name" href="/"><img src="images/icon.png" width="36" height="36" alt="">Railroam</a>
+    <a href="https://github.com/unorderly/railroam">GitHub</a>
+  </nav>
+</header>
+<main class="wrap text">
+  <h1>Privacy</h1>
+  <p class="lead">Railroam has no accounts, no analytics and no server of its own. We don't get any data from the apps.</p>
+
+  <h2>On your Mac</h2>
+  <p>While you travel, Railroam records the time, position and speed of the train, how good each connection is, and the name of your mobile provider. The recordings are in <code>~/Library/Application Support/Railroam</code> and never leave your Mac. You can turn recording off in the panel, and delete the folder at any time.</p>
+
+  <h2>On your iPhone</h2>
+  <p>The iPhone app sends your position, its accuracy, your speed and the kind of mobile network to the Mac on your personal hotspot. Other devices on your hotspot could ask for it too. It answers nobody outside of it, stores no positions, and only uses GPS while somebody asks. You can turn sharing off in the app.</p>
+
+  <h2>Who Railroam contacts</h2>
+  <p>Like every website you open, these servers see the IP address of your connection. Railroam doesn't send them your position or recordings.</p>
+  <div class="table"><table>
+    <thead><tr><th scope="col">Server</th><th scope="col">What for</th></tr></thead>
+    <tbody>
+      <tr><td>cp.cloudflare.com<br>www.gstatic.com (Google)</td><td>Whether and how quickly a connection answers</td></tr>
+      <tr><td>speed.cloudflare.com</td><td>How fast a connection is, and the name of your mobile provider</td></tr>
+      <tr><td>captive.apple.com</td><td>Whether a Wi-Fi wants you to log in</td></tr>
+      <tr><td>iceportal.de<br>login.wifionice.de<br>wifi.bahn.de</td><td>Position, speed and stops of the train, and its Wi-Fi login. Railroam accepts the terms there for you, unless you turn that off.</td></tr>
+      <tr><td>github.com</td><td>Whether there's an update, and its download</td></tr>
+      <tr><td>Apple Maps</td><td>The map of the part of the world you look at</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>TestFlight</h2>
+  <p>If you test the iPhone app, Apple gives us crash reports and the feedback you send. <a href="https://www.apple.com/legal/privacy/data/en/testflight/">Apple explains what TestFlight collects.</a></p>
+
+  <h2>This website</h2>
+  <p>It has no cookies, no analytics and nothing from other companies in it. Vercel hosts it and processes your IP address to deliver the pages.</p>
+
+  <h2>Who we are</h2>
+  <p>Railroam is made by unorderly GmbH in Berlin. The <a href="https://structured.app/imprint">Impressum</a> has our address and email.</p>
+
+  <h2>Questions</h2>
+  <p>Write to us, or ask on <a href="https://github.com/unorderly/railroam/issues">GitHub</a>. Issues there are public. You can also check all of this yourself, since the code is open.</p>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Railroam is an independent project. It is not affiliated with, endorsed by or supported by Deutsche Bahn or any other train company.</p>
+    <p><a href="/">Railroam</a> <a href="https://github.com/unorderly/railroam">GitHub</a> <a href="https://structured.app/imprint">Impressum</a></p>
+  </div>
+</footer>
+</body>
+</html>

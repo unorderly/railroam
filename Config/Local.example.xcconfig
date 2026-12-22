@@ -1,0 +1,14 @@
+// Copy this file to Config/Local.xcconfig and fill in your own values.
+
+// With an Apple developer account, also a free one. You find the ID in Xcode under
+// Settings > Apple Accounts, or on developer.apple.com under Membership.
+APP_ID = com.example.railroam
+DEVELOPMENT_TEAM = ABCDE12345
+
+// Without an account, for the Mac app only: remove the line above and use these instead.
+// macOS then asks for the permissions again after every build, and Railroam can't change
+// the iPhone's settings, because its helper only trusts apps signed by a known developer.
+// DEVELOPMENT_TEAM =
+// CODE_SIGN_STYLE = Manual
+// CODE_SIGN_IDENTITY = -
+// ENABLE_HARDENED_RUNTIME = NO

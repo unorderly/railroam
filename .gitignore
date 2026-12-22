@@ -1,0 +1,19 @@
+.DS_Store
+xcuserdata/
+.build/
+.swiftpm/
+DerivedData/
+
+# Your own identifiers and signing, see Config/Local.example.xcconfig
+Config/Local.xcconfig
+
+# Nothing of this kind belongs here
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+.env*
+*private*key*
+
+.vercel/

@@ -1,0 +1,480 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000007 /* RailroamUI in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000001 /* RailroamUI */; };
+		A10000000000000000000008 /* PhonePort in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000002 /* PhonePort */; };
+		A10000000000000000000009 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000003 /* Sparkle */; };
+		A1000000000000000000000A /* RailroamHelper in Embed Helper */ = {isa = PBXBuildFile; fileRef = A10000000000000000000004 /* RailroamHelper */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		A1000000000000000000000B /* PhonePort in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000005 /* PhonePort */; };
+		A1000000000000000000000C /* RailroamUI in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000006 /* RailroamUI */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A1000000000000000000000F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1000000000000000000000D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1000000000000000000000E;
+			remoteInfo = RailroamHelper;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A10000000000000000000010 /* Embed Helper */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 6;
+			files = (
+				A1000000000000000000000A /* RailroamHelper in Embed Helper */,
+			);
+			name = "Embed Helper";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		A10000000000000000000004 /* RailroamHelper */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = RailroamHelper; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000011 /* Railroam.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Railroam.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000012 /* Railroam.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Railroam.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000013 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		A10000000000000000000014 /* CONTRIBUTING.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CONTRIBUTING.md; sourceTree = "<group>"; };
+		A10000000000000000000099 /* Kit */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Kit; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		A10000000000000000000015 /* ci_scripts */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ci_scripts;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000016 /* Config */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Config;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000017 /* Helper */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Helper;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000018 /* Icon */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Icon;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000019 /* Mac */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Mac;
+			sourceTree = "<group>";
+		};
+		A1000000000000000000001A /* Phone */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Phone;
+			sourceTree = "<group>";
+		};
+		A1000000000000000000001B /* TestFlight */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TestFlight;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A1000000000000000000001C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000007 /* RailroamUI in Frameworks */,
+				A10000000000000000000008 /* PhonePort in Frameworks */,
+				A10000000000000000000009 /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1000000000000000000001D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000000000000000000000B /* PhonePort in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1000000000000000000001E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000000000000000000000C /* RailroamUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A1000000000000000000001F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000011 /* Railroam.app */,
+				A10000000000000000000012 /* Railroam.app */,
+				A10000000000000000000004 /* RailroamHelper */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000020 = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000013 /* README.md */,
+				A10000000000000000000014 /* CONTRIBUTING.md */,
+				A10000000000000000000099 /* Kit */,
+				A10000000000000000000019 /* Mac */,
+				A1000000000000000000001A /* Phone */,
+				A10000000000000000000017 /* Helper */,
+				A10000000000000000000018 /* Icon */,
+				A10000000000000000000016 /* Config */,
+				A1000000000000000000001B /* TestFlight */,
+				A10000000000000000000015 /* ci_scripts */,
+				A1000000000000000000001F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A1000000000000000000000E /* RailroamHelper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1000000000000000000002A /* Build configuration list for PBXNativeTarget "RailroamHelper" */;
+			buildPhases = (
+				A10000000000000000000029 /* Sources */,
+				A1000000000000000000001D /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A10000000000000000000017 /* Helper */,
+			);
+			name = RailroamHelper;
+			packageProductDependencies = (
+				A10000000000000000000005 /* PhonePort */,
+			);
+			productName = RailroamHelper;
+			productReference = A10000000000000000000004 /* RailroamHelper */;
+			productType = "com.apple.product-type.tool";
+		};
+		A1000000000000000000002B /* Railroam Mac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000025 /* Build configuration list for PBXNativeTarget "Railroam Mac" */;
+			buildPhases = (
+				A10000000000000000000021 /* Sources */,
+				A1000000000000000000001C /* Frameworks */,
+				A10000000000000000000022 /* Resources */,
+				A10000000000000000000010 /* Embed Helper */,
+				A10000000000000000000023 /* Describe Helper */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A10000000000000000000024 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A10000000000000000000018 /* Icon */,
+				A10000000000000000000019 /* Mac */,
+			);
+			name = "Railroam Mac";
+			packageProductDependencies = (
+				A10000000000000000000001 /* RailroamUI */,
+				A10000000000000000000002 /* PhonePort */,
+				A10000000000000000000003 /* Sparkle */,
+			);
+			productName = "Railroam Mac";
+			productReference = A10000000000000000000011 /* Railroam.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A1000000000000000000002C /* Railroam iPhone */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000028 /* Build configuration list for PBXNativeTarget "Railroam iPhone" */;
+			buildPhases = (
+				A10000000000000000000026 /* Sources */,
+				A1000000000000000000001E /* Frameworks */,
+				A10000000000000000000027 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A10000000000000000000018 /* Icon */,
+				A1000000000000000000001A /* Phone */,
+			);
+			name = "Railroam iPhone";
+			packageProductDependencies = (
+				A10000000000000000000006 /* RailroamUI */,
+			);
+			productName = "Railroam iPhone";
+			productReference = A10000000000000000000012 /* Railroam.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A1000000000000000000000D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2730;
+				LastUpgradeCheck = 2730;
+			};
+			buildConfigurationList = A1000000000000000000002D /* Build configuration list for PBXProject "Railroam" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A10000000000000000000020;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A1000000000000000000002E /* XCLocalSwiftPackageReference "Kit" */,
+				A1000000000000000000002F /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A1000000000000000000001F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A1000000000000000000002B /* Railroam Mac */,
+				A1000000000000000000002C /* Railroam iPhone */,
+				A1000000000000000000000E /* RailroamHelper */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A10000000000000000000022 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000027 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		A10000000000000000000023 /* Describe Helper */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/Config/Helper-launchd.plist",
+			);
+			name = "Describe Helper";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Library/LaunchDaemons/$(PRODUCT_BUNDLE_IDENTIFIER).helper.plist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Tells macOS how to start the helper. Xcode doesn't fill in build settings when it copies files.\nsed \"s/\\$(PRODUCT_BUNDLE_IDENTIFIER)/$PRODUCT_BUNDLE_IDENTIFIER/g\" \"$SCRIPT_INPUT_FILE_0\" > \"$SCRIPT_OUTPUT_FILE_0\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A10000000000000000000021 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000026 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000029 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A10000000000000000000024 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1000000000000000000000E /* RailroamHelper */;
+			targetProxy = A1000000000000000000000F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A10000000000000000000030 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A10000000000000000000016 /* Config */;
+			baseConfigurationReferenceRelativePath = Debug.xcconfig;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		A10000000000000000000031 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A10000000000000000000016 /* Config */;
+			baseConfigurationReferenceRelativePath = Release.xcconfig;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		A10000000000000000000032 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A10000000000000000000016 /* Config */;
+			baseConfigurationReferenceRelativePath = Mac.xcconfig;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		A10000000000000000000033 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A10000000000000000000016 /* Config */;
+			baseConfigurationReferenceRelativePath = Mac.xcconfig;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		A10000000000000000000034 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A10000000000000000000016 /* Config */;
+			baseConfigurationReferenceRelativePath = Phone.xcconfig;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		A10000000000000000000035 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A10000000000000000000016 /* Config */;
+			baseConfigurationReferenceRelativePath = Phone.xcconfig;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		A10000000000000000000036 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A10000000000000000000016 /* Config */;
+			baseConfigurationReferenceRelativePath = Helper.xcconfig;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		A10000000000000000000037 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReferenceAnchor = A10000000000000000000016 /* Config */;
+			baseConfigurationReferenceRelativePath = Helper.xcconfig;
+			buildSettings = {
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A10000000000000000000025 /* Build configuration list for PBXNativeTarget "Railroam Mac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000032 /* Debug */,
+				A10000000000000000000033 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000000000000000000028 /* Build configuration list for PBXNativeTarget "Railroam iPhone" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000034 /* Debug */,
+				A10000000000000000000035 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1000000000000000000002A /* Build configuration list for PBXNativeTarget "RailroamHelper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000036 /* Debug */,
+				A10000000000000000000037 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1000000000000000000002D /* Build configuration list for PBXProject "Railroam" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000030 /* Debug */,
+				A10000000000000000000031 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A1000000000000000000002E /* XCLocalSwiftPackageReference "Kit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Kit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A1000000000000000000002F /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.11.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A10000000000000000000001 /* RailroamUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1000000000000000000002E /* XCLocalSwiftPackageReference "Kit" */;
+			productName = RailroamUI;
+		};
+		A10000000000000000000002 /* PhonePort */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1000000000000000000002E /* XCLocalSwiftPackageReference "Kit" */;
+			productName = PhonePort;
+		};
+		A10000000000000000000003 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1000000000000000000002F /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+		A10000000000000000000005 /* PhonePort */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1000000000000000000002E /* XCLocalSwiftPackageReference "Kit" */;
+			productName = PhonePort;
+		};
+		A10000000000000000000006 /* RailroamUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1000000000000000000002E /* XCLocalSwiftPackageReference "Kit" */;
+			productName = RailroamUI;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A1000000000000000000000D /* Project object */;
+}

@@ -1,0 +1,7 @@
+SDKROOT = macosx
+PRODUCT_NAME = Railroam
+PRODUCT_BUNDLE_IDENTIFIER = $(APP_ID)$(APP_ID_SUFFIX)
+INFOPLIST_FILE = Config/Mac-Info.plist
+CODE_SIGN_ENTITLEMENTS = Config/Mac.entitlements
+ASSETCATALOG_COMPILER_APPICON_NAME = Railroam
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/../Frameworks

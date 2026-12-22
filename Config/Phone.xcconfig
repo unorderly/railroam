@@ -1,0 +1,15 @@
+SDKROOT = iphoneos
+PRODUCT_NAME = Railroam
+PRODUCT_BUNDLE_IDENTIFIER = $(APP_ID)$(APP_ID_SUFFIX)
+TARGETED_DEVICE_FAMILY = 1,2
+INFOPLIST_FILE = Config/Phone-Info.plist
+INFOPLIST_KEY_CFBundleDisplayName = Railroam
+INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = Railroam then starts by itself when your Mac uses your hotspot on the train.
+INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = Your Mac uses the position to record where the connection is good or bad, and to warn you before it drops.
+INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES
+INFOPLIST_KEY_UILaunchScreen_Generation = YES
+INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait
+INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+ASSETCATALOG_COMPILER_APPICON_NAME = Railroam
+ENABLE_PREVIEWS = YES
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks

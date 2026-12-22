@@ -1,0 +1,29 @@
+name: Something doesn't work
+description: Tell us what happened on your journey
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Screenshots of the map or the journey list show where you were and when, so please check them first.
+  - type: input
+    id: train
+    attributes:
+      label: Train
+      placeholder: ICE, regional train, Railjet, …
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: connections
+    attributes:
+      label: Connections
+      placeholder: Train Wi-Fi and iPhone by cable
+  - type: input
+    id: versions
+    attributes:
+      label: Versions of Railroam, macOS and iOS
+      description: You find Railroam's version at the bottom of its setup.
+    validations:
+      required: true
