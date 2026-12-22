@@ -130,14 +130,12 @@ table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
 th, td { text-align: left; vertical-align: top; padding: 12px 24px 12px 0; border-bottom: 1px solid var(--edge); }
 
 @media (max-width: 760px) {
-  .landscape { --ground: 130px; height: 270px; }
+  .landscape { --ground: 84px; height: 224px; }
   .hills { height: 96px; }
   .masts { height: 74px; }
   .mountain { height: 78px; }
   .mark.stop { left: calc(var(--nose) + (100% - var(--nose)) * 0.8); }
-  /* The panel at a readable size. The map goes on beyond the edge. */
-  .picture { margin-top: -76px; padding-inline: 0; overflow: hidden; }
-  .picture img { width: 250vw; max-width: none; margin-left: -7vw; }
+  .picture { display: none; }
   .route li { grid-template-columns: 1fr; padding-left: 44px; }
   .phone .wrap, .facts { grid-template-columns: 1fr; }
   .phone .wrap { padding-top: 56px; }
