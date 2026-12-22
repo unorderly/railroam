@@ -30,7 +30,7 @@ Run the tests with `swift test --package-path Kit`, or in Xcode with the scheme 
 | `Helper` | Changes two settings of the iPhone's connection, which needs administrator rights |
 | `Website` | The website: plain HTML and CSS, nothing to build |
 | `Config` | Identifiers, versions and signing |
-| `ci_scripts` | [Releases](Docs/Releasing.md) |
+| `ci_scripts`, `Tools/release.sh` | [Releases](Docs/Releasing.md) |
 
 ## Work without a train
 
