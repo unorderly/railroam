@@ -31,7 +31,14 @@ workflow=$(asc xcode-cloud workflows list --app "$(setting APP_ID)" --output jso
 run=$(asc xcode-cloud build-runs list --workflow-id "$workflow" --sort -number --limit 50 --output json |
   jq -r --arg commit "$commit" 'first(.data[] | select(.attributes.sourceCommit.commitSha == $commit) | .id) // empty')
 [[ -n $run ]] || fail "Xcode Cloud hasn't started a build for $tag"
-asc xcode-cloud status --run-id "$run" --wait --poll-interval 30s --timeout 1h > /dev/null
+# A lost connection only delays this. An hour is far more than a build takes.
+result=
+for _ in {1..120}; do
+  result=$(asc xcode-cloud status --run-id "$run" --output json 2> /dev/null | jq -r '.completionStatus // empty') || true
+  [[ -z $result ]] || break
+  sleep 30
+done
+[[ $result == SUCCEEDED ]] || fail "The build for $tag hasn't succeeded: ${result:-still running}"
 artifact=$(asc xcode-cloud artifacts list --run-id "$run" --output json |
   jq -r 'first(.data[] | select(.attributes.fileType == "STAPLED_NOTARIZED_ARCHIVE") | .id) // empty')
 [[ -n $artifact ]] || fail "The build has no notarized app. Does the workflow have the post-action Notarize?"
@@ -41,8 +48,9 @@ trap 'rm -rf "$work"' EXIT
 mkdir "$work/download" "$work/release"
 asc xcode-cloud artifacts download --id "$artifact" --path "$work/download.zip" > /dev/null
 ditto -x -k "$work/download.zip" "$work/download"
-app=$(find "$work/download" -name Railroam.app -prune -print -quit)
-[[ -n $app ]] || fail "There's no Railroam.app in the download"
+# Xcode Cloud names the app after its product, "Railroam iPhone". The name isn't part of the signature.
+app=$work/Railroam.app
+mv "$work/download/"*.app "$app"
 
 print "Checking the app"
 info() { /usr/libexec/PlistBuddy -c "Print :$1" "$app/Contents/Info.plist"; }
