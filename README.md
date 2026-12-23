@@ -19,7 +19,7 @@ Train Wi-Fi is sometimes faster than your phone, and sometimes nothing gets thro
 
 ## Install
 
-**Mac** (macOS 26 or later): [download Railroam](https://github.com/unorderly/railroam/releases/latest/download/Railroam.zip), move it to your Applications folder and open it. It updates itself.
+**Mac** (macOS 26 or later): [download Railroam](https://github.com/unorderly/railroam/releases/latest/download/Railroam.dmg), open the disk image and drag Railroam to your Applications folder. It updates itself.
 
 **iPhone** (iOS 26 or later): [join the beta on TestFlight](https://testflight.apple.com/join/rvM4RVD8). The iPhone app tells your Mac where the train is. You only need it on trains that don't tell their position themselves. ICE trains do.
 

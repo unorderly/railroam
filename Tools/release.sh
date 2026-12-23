@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Makes a release of the Mac app Xcode Cloud built and notarized for a tag: downloads it, checks it,
-# signs it for Sparkle and puts it into a draft on GitHub. Nobody gets it until somebody publishes
-# the draft.
+# packs it into a disk image, signs that for Sparkle and puts it into a draft on GitHub. Nobody gets
+# it until somebody publishes the draft.
 #
 #   Tools/release.sh v1.2
 #
@@ -61,12 +61,12 @@ spctl --assess --type execute "$app"
 [[ $(info CFBundleShortVersionString) == ${tag#v} ]] || fail "The app has version $(info CFBundleShortVersionString), not ${tag#v}"
 [[ $(info SUPublicEDKey) == $(setting UPDATE_KEY) ]] || fail "The app expects updates signed with another key"
 
-print "Signing the update"
-ditto -c -k --sequesterRsrc --keepParent "$app" "$work/release/Railroam.zip"
+print "Packing and signing the update"
+Tools/dmg/make.sh "$app" "$work/release/Railroam.dmg"
 "$tools/generate_appcast" --account railroam --download-url-prefix "https://github.com/$repo/releases/download/$tag/" \
   --link "https://github.com/$repo" --full-release-notes-url "https://github.com/$repo/releases" "$work/release"
 grep -q 'sparkle:edSignature=' "$work/release/appcast.xml" || fail "The update isn't signed"
 
 print "Drafting the release"
-gh release create "$tag" "$work/release/Railroam.zip" "$work/release/appcast.xml" \
+gh release create "$tag" "$work/release/Railroam.dmg" "$work/release/appcast.xml" \
   --repo "$repo" --verify-tag --draft --title "$tag" --generate-notes

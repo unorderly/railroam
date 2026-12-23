@@ -527,21 +527,16 @@ final class Engine: NSObject {
     /// Puts everything back the way it was before the journey.
     func restore() async {
         if phoneResting { await setPhone(true) }
+        if let original = UserDefaults.standard.stringArray(forKey: "originalOrder"), let current = try? await System.networkOrder() {
+            let restored = original.filter(current.contains) + current.filter { !original.contains($0) }
+            if restored != current { try? await System.setNetworkOrder(restored) }
+            UserDefaults.standard.removeObject(forKey: "originalOrder")
+        }
+        // Last, because the helper could take its time to answer.
         if let before = UserDefaults.standard.object(forKey: Self.savedDataBefore) as? Bool, port.access == .allowed, !isChangingPort {
             isChangingPort = true
-            // Quitting must not hang on the helper. The next start would make up for it.
-            await withTaskGroup { group in
-                group.addTask { await self.resetPort(before) }
-                group.addTask { try? await Task.sleep(for: .seconds(3)) }
-                await group.next()
-                group.cancelAll()
-            }
+            await resetPort(before)
         }
-        guard let original = UserDefaults.standard.stringArray(forKey: "originalOrder"),
-              let current = try? await System.networkOrder() else { return }
-        let restored = original.filter(current.contains) + current.filter { !original.contains($0) }
-        if restored != current { try? await System.setNetworkOrder(restored) }
-        UserDefaults.standard.removeObject(forKey: "originalOrder")
     }
 
     // MARK: Train login

@@ -57,8 +57,14 @@ final class Shell: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // The new version takes over in a moment and finds everything as after a crash. Putting the
         // network settings back now could cut off the connection.
         if engine.updates.isInstalling { return .terminateNow }
+        // Whichever is first. Nothing may keep the app from quitting, and the next start makes up
+        // for what's missing.
         Task {
             await engine.restore()
+            sender.reply(toApplicationShouldTerminate: true)
+        }
+        Task {
+            try? await Task.sleep(for: .seconds(4))
             sender.reply(toApplicationShouldTerminate: true)
         }
         return .terminateLater

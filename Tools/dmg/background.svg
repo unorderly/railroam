@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480">
+  <!-- The window shows the left 640 by 360. The rest is there in case Finder makes it larger. The ground is light because Finder writes the names below the icons in black. -->
+  <rect width="800" height="222" fill="#143d85"/>
+  <g fill="#1f4f9e">
+    <ellipse cx="140" cy="222" rx="210" ry="92"/>
+    <ellipse cx="575" cy="222" rx="200" ry="76"/>
+  </g>
+  <ellipse cx="350" cy="222" rx="150" ry="50" fill="#1a4691"/>
+  <path d="M40 222v-60h18M590 222v-60h18" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
+  <rect y="222" width="800" height="258" fill="#f4f7fb"/>
+  <rect y="219" width="800" height="7" fill="#c4d4f1"/>
+  <rect x="170" y="219" width="300" height="7" fill="#7dedad"/>
+  <svg x="243" y="189" width="150" height="30" viewBox="0 0 330 66">
+    <path fill="#fff" d="M0 0h246c40 2 74 24 82 46 4 10-2 16-14 16H0z"/>
+    <path fill="#ed4045" d="M0 44h326c2 3 2 5 1 7H0z"/>
+    <path fill="#0d265c" d="M242 13l34-3c14 5 24 14 29 23h-63zM8 13h36v19H8zM60 13h36v19H60zM112 13h36v19h-36zM164 13h36v19h-36z"/>
+    <g fill="#0d265c"><circle cx="24" cy="59" r="7"/><circle cx="54" cy="59" r="7"/><circle cx="216" cy="59" r="7"/><circle cx="246" cy="59" r="7"/></g>
+  </svg>
+  <text x="320" y="62" text-anchor="middle" fill="#fff" font-family="ui-rounded, 'SF Pro Rounded', system-ui" font-weight="700" font-size="25" letter-spacing="-.3">Drag Railroam to Applications</text>
+</svg>

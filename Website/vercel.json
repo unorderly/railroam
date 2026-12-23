@@ -3,7 +3,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/download", "destination": "https://github.com/unorderly/railroam/releases/latest/download/Railroam.zip", "permanent": false }
+    { "source": "/download", "destination": "https://github.com/unorderly/railroam/releases/latest/download/Railroam.dmg", "permanent": false }
   ],
   "headers": [
     {

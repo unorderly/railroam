@@ -8,8 +8,8 @@ A tag such as `v1.2` starts two workflows in Xcode Cloud:
 ## Make a release
 
 1. Tag the commit and push the tag: `git tag v1.2 && git push origin v1.2`. The version comes from the tag, the build number from Xcode Cloud.
-2. Run `Tools/release.sh v1.2`. It waits for Xcode Cloud, downloads the notarized app, checks it, signs it for Sparkle and creates the draft.
-3. Open the draft on GitHub, download `Railroam.zip`, and try it.
+2. Run `Tools/release.sh v1.2`. It waits for Xcode Cloud, downloads the notarized app, checks it, packs it into a disk image, signs that for Sparkle and creates the draft.
+3. Open the draft on GitHub, download `Railroam.dmg`, and try it. Quit the app once as well.
 4. Write what's new and publish it as the latest release. The website's download button and the update check of installed apps now lead to it.
 5. Give the iPhone build to the testers and send it to Apple for the beta review. `12` stands for the number of the build in Xcode Cloud:
 
@@ -18,6 +18,12 @@ A tag such as `v1.2` starts two workflows in Xcode Cloud:
    ```
 
 If something is wrong with a draft, delete the draft and the tag, and start again. Never replace the files of a published release. Publish a new version instead.
+
+## The disk image
+
+`Tools/dmg/make.sh` puts the app into a copy of `Tools/dmg/template.dmg`, which already has the picture, the positions of the icons and the link to the Applications folder. To change them, edit `background.svg` or `layout.py` and make a new template. `layout.py` says how. You can try it with any build: `Tools/dmg/make.sh Railroam.app Railroam.dmg`.
+
+The image itself isn't signed. The app in it is, and has Apple's notarization attached, so it opens without a warning.
 
 ## Where secrets live
 
