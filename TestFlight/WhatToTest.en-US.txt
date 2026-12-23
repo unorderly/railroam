@@ -1,4 +1,4 @@
-Railroam on your iPhone tells Railroam on your Mac where the train is, while your Mac uses your hotspot. Get the Mac app first.
+Railroam on your iPhone tells Railroam on your Mac where the train is, while your Mac uses your hotspot. Get the Mac app first: https://railroam.unorderly.io
 
 1. Open Railroam once and allow location access.
 2. Turn on Personal Hotspot and connect your Mac, best with a cable.

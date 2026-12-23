@@ -11,7 +11,11 @@ A tag such as `v1.2` starts two workflows in Xcode Cloud:
 2. Run `Tools/release.sh v1.2`. It waits for Xcode Cloud, downloads the notarized app, checks it, signs it for Sparkle and creates the draft.
 3. Open the draft on GitHub, download `Railroam.zip`, and try it.
 4. Write what's new and publish it as the latest release. The website's download button and the update check of installed apps now lead to it.
-5. In App Store Connect, add the new build to the public TestFlight group.
+5. Give the iPhone build to the testers and send it to Apple for the beta review. `12` stands for the number of the build in Xcode Cloud:
+
+   ```bash
+   asc builds add-groups --app io.unorderly.railroam --build-number 12 --platform IOS --group Internal,Public --submit --confirm
+   ```
 
 If something is wrong with a draft, delete the draft and the tag, and start again. Never replace the files of a published release. Publish a new version instead.
 
