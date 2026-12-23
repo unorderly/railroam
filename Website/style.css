@@ -105,7 +105,6 @@ section { margin-top: clamp(72px, 10vw, 128px); }
 .phone { background: var(--rail); color: #fff; overflow: hidden; }
 .phone .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px clamp(32px, 7vw, 96px); align-items: center; }
 .phone p { margin-top: 18px; color: #dbe6fa; }
-.phone strong { color: #fff; }
 .device { justify-self: center; width: min(320px, 100%); margin-top: 64px; aspect-ratio: 689 / 960; overflow: hidden; border: 9px solid #071735; border-bottom: 0; border-radius: 58px 58px 0 0; background: #071735; }
 .device img { width: 100%; height: auto; border-radius: 49px 49px 0 0; }
 
