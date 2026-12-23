@@ -111,6 +111,8 @@ final class Engine: NSObject {
     @ObservationIgnored private var isChangingPort = false
     /// What the switches were last set for, so they're left alone when somebody changes them on the way.
     @ObservationIgnored private var portIsSetFor: Bool??
+    /// The last time the app quit, it couldn't put the switches back, perhaps because the helper didn't answer.
+    @ObservationIgnored private var doubtsHelper = UserDefaults.standard.object(forKey: Engine.savedDataBefore) != nil
     @ObservationIgnored private let startedAt = Date.now
 
     /// True while this app keeps the iPhone off.
@@ -478,7 +480,8 @@ final class Engine: NSObject {
         if isOnTrip || !phoneOnlyOnTrains {
             guard portIsSetFor != .some(hasUnlimitedData), let now = PhonePort.read() else { return }
             let wanted = PhonePort(savesData: hasUnlimitedData == true ? false : before ?? now.savesData, isOnlyOnWhenNeeded: false)
-            if wanted == now { portIsSetFor = .some(hasUnlimitedData) } else { change(from: now, to: wanted, savedDataBefore: before ?? now.savesData) }
+            // Asking again, even for the same, finds a broken helper while there's time to repair it. Quitting is too late.
+            if wanted == now, !doubtsHelper { portIsSetFor = .some(hasUnlimitedData) } else { change(from: now, to: wanted, savedDataBefore: before ?? now.savesData) }
         } else if let before, Date.now.timeIntervalSince(startedAt) > 60 {
             isChangingPort = true
             Task {
@@ -490,6 +493,7 @@ final class Engine: NSObject {
 
     private func change(from now: PhonePort, to wanted: PhonePort, savedDataBefore: Bool) {
         isChangingPort = true
+        doubtsHelper = false
         let unlimited = hasUnlimitedData
         UserDefaults.standard.set(savedDataBefore, forKey: Self.savedDataBefore)
         Task {
