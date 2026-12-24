@@ -29,7 +29,7 @@ struct SetupView: View {
                     }
                     Toggle(isOn: $engine.autoLogin) {
                         Text("Log in to train Wi-Fi automatically")
-                        Text("Accepts the terms on Deutsche Bahn's login page for you.")
+                        Text("Accepts the terms for you on supported train networks.")
                     }
                     LoginToggle()
                 }

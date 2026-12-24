@@ -84,6 +84,7 @@ struct BoundClient: Sendable {
         var status: Int
         /// Where a redirect leads.
         var location: String?
+        var setCookies: [String]
         var body: Data
         /// From sending the request to the last byte.
         var seconds: Double
@@ -93,19 +94,22 @@ struct BoundClient: Sendable {
         try await request("GET \(path)", host, headers.isEmpty ? "" : headers + "\r\n\r\n", tls: tls, timeout: timeout)
     }
 
-    private func request(_ line: String, _ host: String, _ rest: String, tls: Bool, timeout: Double) async throws -> Response {
-        let connection = connection(host, tls: tls)
+    private func request(_ line: String, _ host: String, _ rest: String, tls: Bool, port: UInt16? = nil, timeout: Double) async throws -> Response {
+        let connection = connection(host, tls: tls, port: port)
+        let authority = port.map { "\(host):\($0)" } ?? host
         defer { connection.cancel() }
         return try await limited(timeout, connection) {
             try await connection.open()
             let start = ContinuousClock.now
             // HTTP/1.0 keeps the reply free of chunked encoding.
-            try await connection.write("\(line) HTTP/1.0\r\nHost: \(host)\r\nUser-Agent: Mozilla/5.0\r\nAccept: */*\r\nConnection: close\r\n" + (rest.isEmpty ? "\r\n" : rest))
+            try await connection.write("\(line) HTTP/1.0\r\nHost: \(authority)\r\nUser-Agent: Mozilla/5.0\r\nAccept: */*\r\nConnection: close\r\n" + (rest.isEmpty ? "\r\n" : rest))
             var data = Data(), headerEnd: Data.Index?, length: Int?, status = 0, location: String?
+            var cookies: [String] = []
             while true {
                 if headerEnd == nil, let range = data.range(of: Data("\r\n\r\n".utf8)) {
                     headerEnd = range.upperBound
                     let lines = String(decoding: data[..<range.lowerBound], as: UTF8.self).components(separatedBy: "\r\n")
+                    cookies = lines.filter { $0.lowercased().hasPrefix("set-cookie:") }.map { $0.dropFirst(11).trimmingCharacters(in: .whitespaces) }
                     location = lines.first { $0.lowercased().hasPrefix("location:") }.map { $0.dropFirst(9).trimmingCharacters(in: .whitespaces) }
                     status = lines.first?.split(separator: " ").dropFirst().first.flatMap { Int($0) } ?? 0
                     length = lines.first { $0.lowercased().hasPrefix("content-length:") }
@@ -114,12 +118,61 @@ struct BoundClient: Sendable {
                 if let headerEnd, let length, data.count - headerEnd >= length { break }
                 guard let chunk = try await connection.read() else { break }
                 data.append(chunk)
+                guard data.count <= 4_000_000 else { throw NetError("reply too large") }
             }
             guard let headerEnd else { throw NetError("no reply") }
             let body = Data(data[headerEnd...])
             if let length, body.count < length { throw NetError("cut off") }
-            return Response(status: status, location: location, body: body, seconds: (ContinuousClock.now - start).seconds)
+            return Response(status: status, location: location, setCookies: cookies, body: body, seconds: (ContinuousClock.now - start).seconds)
         }
+    }
+
+    private func send(_ request: URLRequest, timeout: Double) async throws -> Response {
+        guard let url = request.url, let host = url.host() else { throw NetError("missing portal host") }
+        let path = url.path(percentEncoded: true) + (url.query(percentEncoded: true).map { "?" + $0 } ?? "")
+        var rest = (request.allHTTPHeaderFields ?? [:]).map { "\($0): \($1)\r\n" }.joined()
+        if let body = request.httpBody {
+            rest += "Content-Length: \(body.count)\r\n\r\n" + String(decoding: body, as: UTF8.self)
+        } else { rest += "\r\n" }
+        return try await self.request("\(request.httpMethod ?? "GET") \(path)", host, rest, tls: url.scheme == "https",
+                                      port: url.port.flatMap(UInt16.init(exactly:)), timeout: timeout)
+    }
+
+    func feed(_ address: String) async -> Data? {
+        guard let url = URL(string: address), let response = try? await send(URLRequest(url: url), timeout: 4), response.status == 200 else { return nil }
+        return response.body
+    }
+
+    /// Keep cookies for just this login, and never leave the original portal.
+    func acceptTerms(on network: TrainPortal, stillConnected: @Sendable () async -> Bool) async -> Bool {
+        guard let origin = network.loginPage else { return false }
+        var cookies: [String: String] = [:], page = Data()
+        func withCookies(_ request: URLRequest) -> URLRequest {
+            var request = request
+            if !cookies.isEmpty {
+                request.setValue(cookies.map { "\($0.key)=\($0.value)" }.joined(separator: "; "), forHTTPHeaderField: "Cookie")
+            }
+            return request
+        }
+        if var url = network.preparation {
+            for _ in 0..<4 {
+                guard await stillConnected(), let response = try? await send(withCookies(URLRequest(url: url)), timeout: 5) else { return false }
+                for header in response.setCookies {
+                    for cookie in HTTPCookie.cookies(withResponseHeaderFields: ["Set-Cookie": header], for: url) {
+                        cookies[cookie.name] = cookie.value
+                    }
+                }
+                if response.status == 200 { page = response.body; break }
+                guard (300..<400).contains(response.status), let location = response.location,
+                      let next = URL(string: location, relativeTo: url)?.absoluteURL, next.host() == origin.host(),
+                      next.scheme == origin.scheme, next.port == origin.port, next.user() == nil else { return false }
+                url = next
+            }
+            guard !page.isEmpty else { return false }
+        }
+        guard let request = network.loginRequest(page: page, cookies: cookies), await stillConnected(),
+              let reply = try? await send(withCookies(request), timeout: 15) else { return false }
+        return (200..<400).contains(reply.status)
     }
 
     enum Reach: Sendable { case online, login, offline }
@@ -139,15 +192,19 @@ struct BoundClient: Sendable {
     }
 
     /// nil when this Wi-Fi isn't Deutsche Bahn's. The names only exist inside the trains.
-    func portal(first known: String?) async -> Portal? {
+    func portal(first known: String?, knownNetwork: Bool = false) async -> Portal? {
         for host in [known].compactMap({ $0 }) + ["login.wifionice.de", "wifi.bahn.de"].filter({ $0 != known }) {
             guard let r = try? await get(host, "/cna/wifi/user_info", timeout: 5) else { continue }
             if r.status == 200, let json = try? JSONSerialization.jsonObject(with: r.body) as? [String: Any],
                let result = json["result"] as? [String: Any], let state = result["authenticated"] {
                 return Portal(host: host, isLoggedIn: "\(state)" == "1")
             }
+            // A public landing page alone must never turn on train mode.
+            guard knownNetwork || String(decoding: r.body, as: UTF8.self).contains("auth_register_online") else { continue }
             // The form doesn't say whether we're through, but the internet does.
-            return Portal(host: host, isLoggedIn: await reach() != .login, isForm: true)
+            let state = await reach()
+            guard state != .offline else { continue }
+            return Portal(host: host, isLoggedIn: state == .online, isForm: true)
         }
         return nil
     }
@@ -274,17 +331,4 @@ actor Prober {
 
 extension Duration {
     var seconds: Double { Double(components.seconds) + Double(components.attoseconds) / 1e18 }
-}
-
-extension TrainStatus {
-    /// Only reachable over the train's Wi-Fi.
-    static func fetch(_ client: BoundClient) async -> TrainStatus? {
-        guard let r = try? await client.get("iceportal.de", "/api1/rs/status", timeout: 4), r.status == 200 else { return nil }
-        return TrainStatus(json: r.body)
-    }
-
-    static func nextStop(_ client: BoundClient) async -> NextStop? {
-        guard let r = try? await client.get("iceportal.de", "/api1/rs/trip", timeout: 4), r.status == 200 else { return nil }
-        return NextStop(json: r.body)
-    }
 }

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Status feed of the ICE portal.
+/// What the train reports. Only ICE includes a connection forecast.
 public struct TrainStatus: Sendable {
     public var position: Coordinate?
     public var kmh: Double?
@@ -37,13 +37,14 @@ public struct TrainStatus: Sendable {
     /// nil when this is not the portal, for example a login page.
     public init?(json data: Data) {
         guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              json["latitude"] != nil || json["speed"] != nil else { return nil }
+              json["gpsStatus"] != nil || json["trainType"] != nil || json["connectivity"] != nil else { return nil }
         func number(_ value: Any?) -> Double? { (value as? NSNumber)?.doubleValue }
         if let lat = number(json["latitude"]), let lon = number(json["longitude"]), lat != 0,
+           (-90...90).contains(lat), (-180...180).contains(lon),
            (json["gpsStatus"] as? String ?? "VALID") == "VALID" {
             position = Coordinate(lat: lat, lon: lon)
         }
-        kmh = number(json["speed"])
+        kmh = number(json["speed"]).flatMap { (0...600).contains($0) ? $0 : nil }
         // Also seen as "BR412" and "412.0".
         series = (json["series"] as? String).flatMap { $0.firstMatch(of: /\d{3}/).map { String($0.output) } }
         let link = json["connectivity"] as? [String: Any]

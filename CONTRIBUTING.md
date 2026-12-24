@@ -50,9 +50,10 @@ Railroam.app/Contents/MacOS/Railroam --picture together panel.png --examples --n
 
 This is the most useful thing you can do if you travel with another company. You need to be on the train to try it.
 
-1. **Name of the Wi-Fi:** add it to `TrainWiFi.names` in `Kit/Sources/RailroamCore/TrainWiFi.swift`. Railroam then offers to connect.
-2. **Login:** see `portal` and `acceptTerms` in `Mac/Net.swift`.
-3. **Position, speed and stops,** if the train's portal has them: see `TrainStatus.swift` in `RailroamCore`, and `fetch` in `Mac/Net.swift`.
+1. **Name of the Wi-Fi:** map it to a portal in `TrainWiFi.networks` in `Kit/Sources/RailroamCore/TrainWiFi.swift`. Railroam then offers to connect.
+2. **Login:** see `TrainLogin.swift` in RailroamCore and `acceptTerms` in `Mac/Net.swift`. Keep requests on the train Wi-Fi and check whether it lets you through.
+3. **Position, speed and stops,** if the train's portal has them: add the addresses in `TrainWiFi.swift` and read the replies in `Onboard.swift`. ICE uses `TrainStatus.swift`. Add small, anonymous examples to `OnboardTests.swift`.
+4. List the hosts in the README and website privacy tables. Mark anything you haven't tried on board as experimental.
 
 If you can't write the code yourself, an issue with the name of the Wi-Fi and the address of the portal already helps. Leave out anything personal, such as a ticket number or session ID.
 

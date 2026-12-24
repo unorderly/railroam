@@ -86,14 +86,17 @@ final class Engine: NSObject {
 
     let port = PortControl()
     let updates = Updates()
-    /// Address of the login page when this is Deutsche Bahn's Wi-Fi. A Wi-Fi stays what it is until it's gone.
+    /// Deutsche Bahn also has a login page we can discover without the Wi-Fi name.
     private(set) var portal: String?
     /// How often in a row we were fast on this Wi-Fi. Only trains take their Wi-Fi along.
     @ObservationIgnored private var fastFixes = 0
     /// On a train's Wi-Fi, with or without a portal that says more.
-    var isOnTrain: Bool { train != nil || portal != nil || fastFixes >= 5 || wifiName.map(TrainWiFi.names.contains) ?? false }
+    var isOnTrain: Bool { train != nil || portal != nil || fastFixes >= 5 || network != nil }
     /// Of the Wi-Fi in use, when macOS tells.
-    @ObservationIgnored private var wifiName: String?
+    private var wifiName: String?
+    private var network: TrainPortal? { wifiName.flatMap { TrainWiFi.networks[$0] } }
+    @ObservationIgnored private var wifiGeneration = 0
+    @ObservationIgnored private var lastLoginAttempt = Date.distantPast
     private(set) var offer: Offer?
     private(set) var isJoining = false
     private(set) var joinFailed = false
@@ -193,15 +196,16 @@ final class Engine: NSObject {
             }
         }
         Task {
-            var lastCheck = Date.distantPast
+            var lastCheck = Date.distantPast, generation = -1
             while true {
                 // Right away when the train Wi-Fi appears or stops answering, otherwise now and then.
                 let wifi = links.first { $0.service.isWiFi && $0.kind != .cellular }
                 let working = wifi?.health.results.last?.ok == true
-                if wifi != nil, Date.now.timeIntervalSince(lastCheck) > (working ? 20 : 3) {
+                if wifi != nil, generation != wifiGeneration || Date.now.timeIntervalSince(lastCheck) > (working ? 20 : 3) {
+                    generation = wifiGeneration
                     lastCheck = .now
                     await visitPortal()
-                    nextStop = if train != nil, let client = wifiClient { await TrainStatus.nextStop(client) } else { nil }
+                    if generation == wifiGeneration { await pollStop() }
                 }
                 if wifi == nil { nextStop = nil }
                 try? await Task.sleep(for: .seconds(1))
@@ -282,11 +286,18 @@ final class Engine: NSObject {
     private func tick() {
         let services = System.activeServices()
         activeDevice = System.primaryDevice()
+        let wifi = services.first { $0.isWiFi && kind(of: $0) != .cellular }
+        let name = wifi.flatMap { CWWiFiClient.shared().interface(withName: $0.device)?.ssid() }
+        if name != wifiName || wifi.map({ Link(service: $0, kind: .wifi).id }) != wifiLink?.id {
+            wifiGeneration += 1
+            (train, nextStop, portal, fastFixes, wifiName) = (nil, nil, nil, 0, name)
+            lastLoginAttempt = .distantPast
+            if fix?.source == "portal" { (fix, kmh, hasPosition) = (nil, nil, false) }
+        }
         let wanted = services.map { Link(service: $0, kind: kind(of: $0)) }
         for gone in links where !wanted.contains(where: { $0.id == gone.id }) {
             tasks.removeValue(forKey: gone.id)?.forEach { $0.cancel() }
             note("link-gone", gone.title)
-            if gone.service.isWiFi { (train, portal, fastFixes, wifiName) = (nil, nil, 0, nil) }
         }
         links = wanted.map { new in
             guard var old = links.first(where: { $0.id == new.id }) else { return new }
@@ -295,7 +306,6 @@ final class Engine: NSObject {
         }
         for link in links where tasks[link.id] == nil {
             guard let interface = interfaces[link.service.device] else { continue }
-            if link.service.isWiFi, link.kind != .cellular { wifiName = CWWiFiClient.shared().interface()?.ssid() }
             note("link-up", "\(link.title) \(link.service.device)")
             let client = BoundClient(interface: interface)
             tasks[link.id] = watch(link.id, client) + (link.kind == .cellular ? [listenToPhone(client), findProvider(link.id, client)] : [])
@@ -550,50 +560,75 @@ final class Engine: NSObject {
     private var wifiClient: BoundClient? { wifiLink.flatMap { interfaces[$0.service.device] }.map(BoundClient.init) }
 
     private func visitPortal() async {
-        let id = wifiLink?.id
-        guard let client = wifiClient, let found = await client.portal(first: portal), id == wifiLink?.id else { return }
-        if portal != found.host { note("portal", found.host + (wifiName.map { ", \($0)" } ?? "")) }
-        portal = found.host
-        if autoLogin, !found.isLoggedIn { _ = await logIn(client, found) }
+        guard !isLoggingIn, let client = wifiClient else { return }
+        if let network, !network.usesDBLogin {
+            guard autoLogin, network.loginPage != nil, wifiLink?.needsLogin == true,
+                  Date.now.timeIntervalSince(lastLoginAttempt) > 60 else { return }
+            _ = await logIn(automatically: true)
+        } else if let found = await dbPortal(client), !found.isLoggedIn, autoLogin {
+            _ = await logIn(automatically: true, db: found)
+        }
     }
 
-    /// For the Log In button. False when a person has to do it on the login page.
-    func logIn() async -> Bool {
+    private func dbPortal(_ client: BoundClient) async -> BoundClient.Portal? {
+        let generation = wifiGeneration
+        guard wifiName == nil || network?.usesDBLogin == true,
+              let found = await client.portal(first: portal, knownNetwork: network != nil), generation == wifiGeneration else { return nil }
+        if portal != found.host { note("portal", found.host) }
+        portal = found.host
+        return found
+    }
+
+    /// False when a person has to do it on the login page.
+    func logIn(automatically: Bool = false, db: BoundClient.Portal? = nil) async -> Bool {
         guard let id = wifiLink?.id, let client = wifiClient, !isLoggingIn else { return false }
+        let generation = wifiGeneration
         isLoggingIn = true
         defer { isLoggingIn = false }
-        guard let found = await client.portal(first: portal) else { return false }
-        let done = if found.isLoggedIn { true } else { await logIn(client, found) }
-        if done { update(id) { $0.needsLogin = false } }
-        return done
-    }
-
-    /// What the login page needs: the Wi-Fi to load it over, and where it is.
-    var loginPage: (client: BoundClient, url: URL)? {
-        wifiClient.map { ($0, URL(string: portal.map { "https://\($0)/" } ?? "http://captive.apple.com/hotspot-detect.html")!) }
-    }
-
-    func loggedIn() {
-        note("login", "done on the page")
-        if let id = wifiLink?.id { update(id) { $0.needsLogin = false } }
-    }
-
-    private func logIn(_ client: BoundClient, _ portal: BoundClient.Portal) async -> Bool {
-        note("login", portal.isForm ? "needed, form" : "needed")
-        guard await client.acceptTerms(of: portal) else {
-            note("login", "failed")
-            return false
+        if let network, !network.usesDBLogin {
+            guard network.loginPage != nil, await client.reach() == .login, generation == wifiGeneration,
+                  !automatically || autoLogin else { return false }
+            lastLoginAttempt = .now
+            note("login", "needed")
+            guard await client.acceptTerms(on: network, stillConnected: { @MainActor in
+                generation == self.wifiGeneration && (!automatically || self.autoLogin)
+            }) else { return false }
+        } else {
+            let login: BoundClient.Portal? = if let db { db } else { await dbPortal(client) }
+            guard let found = login, generation == wifiGeneration else { return false }
+            if found.isLoggedIn {
+                update(id) { $0.needsLogin = false }
+                return true
+            }
+            guard !automatically || autoLogin else { return false }
+            note("login", found.isForm ? "needed, form" : "needed")
+            guard await client.acceptTerms(of: found) else {
+                note("login", "failed")
+                return false
+            }
         }
-        // The train may take a moment to open up.
+        // A successful submission doesn't mean the train has opened the connection yet.
         for _ in 0..<5 {
-            if await client.portal(first: portal.host)?.isLoggedIn == true {
+            guard generation == wifiGeneration else { return false }
+            if await client.reach() == .online, generation == wifiGeneration {
                 note("login", "done")
+                update(id) { $0.needsLogin = false }
                 return true
             }
             try? await Task.sleep(for: .seconds(1))
         }
         note("login", "accepted, but still closed")
         return false
+    }
+
+    /// What the login page needs: the Wi-Fi to load it over, and where it is.
+    var loginPage: (client: BoundClient, url: URL)? {
+        wifiClient.map { ($0, network?.loginPage ?? URL(string: portal.map { "https://\($0)/" } ?? "http://captive.apple.com/hotspot-detect.html")!) }
+    }
+
+    func loggedIn() {
+        note("login", "done on the page")
+        if let id = wifiLink?.id { update(id) { $0.needsLogin = false } }
     }
 
     // MARK: Offers
@@ -672,12 +707,33 @@ final class Engine: NSObject {
     var isOnJourney: Bool { links.contains { $0.kind != .wifi } }
     var isRecording: Bool { store != nil && recordsJourneys && isOnJourney }
 
+    private func pollStop() async {
+        let generation = wifiGeneration
+        guard let client = wifiClient, let source = network ?? (train != nil ? .ice : nil),
+              let address = source.journey else { return }
+        let data = await client.feed(address)
+        guard generation == wifiGeneration else { return }
+        nextStop = data.flatMap { source.nextStop($0) }
+    }
+
     private func pollTrain() async {
         guard let client = wifiClient else {
             train = nil
             return
         }
-        let status = await TrainStatus.fetch(client)
+        // With the name hidden, retain ICE discovery but don't probe every operator.
+        guard let source = network ?? (wifiName == nil || portal != nil ? .ice : nil) else { return }
+        let generation = wifiGeneration
+        var status: TrainStatus?, railnetStop: NextStop?
+        for address in source.positions {
+            let data = await client.feed(address)
+            guard generation == wifiGeneration else { return }
+            guard let data else { continue }
+            if source == .railnet, railnetStop == nil { railnetStop = source.nextStop(data) }
+            status = source.status(data)
+            if status != nil { break }
+        }
+        if source == .railnet { nextStop = railnetStop }
         guard let status else {
             // Keep the last status through a short hiccup of the portal.
             if let fix, fix.source == "portal", Date.now.timeIntervalSince(fix.at) < 60 { return }
