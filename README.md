@@ -35,6 +35,17 @@ Then turn on Personal Hotspot on your iPhone and connect it with a cable, so tha
 
 Are you often on another train? [Help us support it](CONTRIBUTING.md#support-another-train).
 
+## Train Buddy, for the journey itself
+
+Railroam looks after your connection. For everything else about the ride, get [Train Buddy](https://apps.apple.com/app/id1595947689), a free menu bar app that used to be called ICE Buddy ([code](https://github.com/ICE-Buddy/ICE-Buddy-macOS)). It gives you:
+
+- your next stops, with platforms and delays
+- the train's speed, also pinned to the menu bar
+- which model of train you're on
+- a reminder before you have to get off
+
+It knows ICE, DB regional trains, TGV, ÖBB Railnet and České dráhy. What it can show depends on the train. It asks the train over its Wi-Fi, so it may show nothing while your Mac uses the iPhone.
+
 ## Privacy
 
 No account, no analytics, no server of ours. Your journeys are only stored on your Mac, in `~/Library/Application Support/Railroam`.
@@ -71,7 +82,7 @@ Contributions are welcome, from a bug report on a train we've never been on to a
 ## Credits
 
 - Rail lines and stations: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the [ODbL](https://opendatacommons.org/licenses/odbl/). This applies to `Mac/rails.json`.
-- ICE drawings: from [Train Buddy](https://github.com/ICE-Buddy/ICE-Buddy-macOS), a menu bar app that shows your ICE's speed and stops. This applies to `Kit/Sources/RailroamUI/Trains`.
+- ICE drawings: from [Train Buddy](https://github.com/ICE-Buddy/ICE-Buddy-macOS). This applies to `Kit/Sources/RailroamUI/Trains`.
 - Updates: [Sparkle](https://sparkle-project.org).
 
 The code is available under the [MIT License](LICENSE). The rail data and the drawings above are not part of it.

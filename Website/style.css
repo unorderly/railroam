@@ -111,6 +111,8 @@ section { margin-top: clamp(72px, 10vw, 128px); }
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(32px, 7vw, 96px); }
 .facts h2 { font-size: 1.6rem; }
 .facts p { margin-top: 14px; color: var(--quiet); }
+.buddy { row-gap: 14px; align-items: first baseline; }
+.buddy p:first-child { margin-top: 0; }
 
 footer { margin-top: clamp(72px, 10vw, 128px); border-top: 1px solid var(--edge); padding-block: 32px 48px; font-size: 0.92rem; color: var(--quiet); }
 footer p + p { margin-top: 10px; }
